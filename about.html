@@ -1,0 +1,248 @@
+ {% extends "base.html" %} {% block title %}Hasil Analisis - SkinSafe AI{% endblock %} {% block nav_cek %}text-primary border-b-2 border-primary{% endblock %} {% block extra_style %} .loading-placeholder { display: block; } .result-loaded { display: none; } {% endblock %} {% block content %}
+<body class="bg-background-light font-display text-slate-900 min-h-screen">
+<!-- Updated Branded Header -->
+<div class="max-w-[1024px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pt-24">
+<section class="bg-white rounded-xl shadow-sm border border-primary/10 overflow-hidden mb-8">
+<div class="flex flex-col md:flex-row">
+<div class="md:w-1/3 bg-[#FFEBE7] flex items-center justify-center p-8">
+<img alt="The Ordinary Niacinamide Bottle" class="h-64 object-contain drop-shadow-xl rounded-lg" data-alt="Minimalist white serum bottle on soft background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2OLfR3dM1pstGEKyNlQ21cA6Pi5TVPjHHTw79Uy9nhwAxN0AWIetBIIeAdsgx5VWQMj5XnK7Db56x25tHTgho4wE-la23DWkaHWA3z_Z3vEZv7PLnZ0bwnEGE7F59ShSKbCvS5ZTXtvHMsE483dUo10CJru65s92umchgoWPuv41cdZ9E7sIW1tGAbON1jDPviWOrcsGnSxwUszDk4s2iUcxfnKP9os6eisYpXGPe9L6OA4AhW0cpBdibQSGHMCmbHoM_Z0qAcF_J"/>
+<div class="md:w-2/3 p-8 flex flex-col justify-center">
+<span class="text-muted text-sm font-semibold tracking-wide uppercase">The Ordinary</span>
+<h1 class="text-3xl font-bold text-slate-900 mt-1 mb-4">Niacinamide 10% + Zinc 1%</h1>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-xs font-bold">Serum</span>
+<span class="px-3 py-1 bg-primary/20 text-primary rounded-full text-xs font-bold border border-primary/30 text-pink-700">Kulit Sensitif</span>
+<p class="text-muted leading-relaxed max-w-lg"> Serum berbasis air dengan kandungan vitamin dan mineral tinggi untuk memperbaiki tekstur kulit, mencerahkan skin barrier, dan mengontrol produksi minyak berlebih.
+</p>
+</section>
+<div class="space-y-8 mb-8">
+<!-- Full Width Skin Recommendations -->
+<div class="space-y-4">
+<h3 class="text-lg font-bold text-slate-900">Rekomendasi Berdasarkan Tipe Kulit</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Card 1: Aman -->
+<div class="bg-[#F0FFF4] border border-[#2DC653] rounded-xl flex flex-col h-full p-6 min-h-[240px]">
+<div class="flex justify-between items-start mb-3">
+<span class="material-symbols-outlined text-[#2DC653] bg-white p-1.5 rounded-lg shadow-sm">shield_with_heart</span>
+<span class="px-2 py-0.5 bg-white/60 text-[#2DC653] text-[10px] font-bold rounded-full border border-[#2DC653]/20 uppercase">Kulit Normal</span>
+<h4 class="text-[#2DC653] font-bold text-base mb-2">Aman</h4>
+<p class="text-slate-600 text-xs leading-relaxed mb-4">Produk ini aman digunakan untuk kulit normal. Tidak ditemukan bahan berisiko tinggi.</p>
+<!-- Card 2: Cukup Aman -->
+<div class="bg-[#FFFBF0] border border-[#F4A261] rounded-xl flex flex-col h-full p-6 min-h-[240px]">
+<div class="flex justify-between items-start mb-3">
+<span class="material-symbols-outlined text-[#F4A261] bg-white p-1.5 rounded-lg shadow-sm">info</span>
+<span class="px-2 py-0.5 bg-white/60 text-[#F4A261] text-[10px] font-bold rounded-full border border-[#2DC653]/20 uppercase">Kulit Kering</span>
+<h4 class="text-[#F4A261] font-bold text-base mb-2">Cukup Aman</h4>
+<p class="text-slate-600 text-xs leading-relaxed mb-4">Produk dapat digunakan untuk kulit kering namun perhatikan 2 bahan dengan risiko sedang.</p>
+<!-- Card 3: Perlu Uji Coba -->
+<div class="bg-[#FFF5F0] border border-[#FF7043] rounded-xl flex flex-col h-full p-6 min-h-[240px]">
+<div class="flex justify-between items-start mb-3">
+<span class="material-symbols-outlined text-[#FF7043] bg-white p-1.5 rounded-lg shadow-sm">warning</span>
+<span class="px-2 py-0.5 bg-white/60 text-[#FF7043] text-[10px] font-bold rounded-full border border-[#2DC653]/20 uppercase">Kulit Berminyak</span>
+<h4 class="text-[#FF7043] font-bold text-base mb-2">Perlu Uji Coba</h4>
+<p class="text-slate-600 text-xs leading-relaxed mb-4">Disarankan lakukan patch test terlebih dahulu sebelum pemakaian rutin untuk kulit berminyak.</p>
+<!-- Card 4: Tidak Direkomendasikan (User Skin Type) -->
+<div class="bg-[#FFF5F5] border-2 border-[#E63946] rounded-xl flex flex-col h-full relative p-6 min-h-[240px]">
+<div class="absolute -top-2 right-4 bg-[#E63946] text-white text-[9px] font-bold px-2 py-0.5 rounded-full shadow-sm">Tipe Kulitmu</div>
+<div class="flex justify-between items-start mb-3">
+<span class="material-symbols-outlined text-[#E63946] bg-white p-1.5 rounded-lg shadow-sm">cancel</span>
+<span class="px-2 py-0.5 bg-white/60 text-[#E63946] text-[10px] font-bold rounded-full border border-[#2DC653]/20 uppercase">Kulit Sensitif</span>
+<h4 class="text-[#E63946] font-bold text-base mb-2">Tidak Direkomendasikan</h4>
+<p class="text-slate-600 text-xs leading-relaxed mb-4">Terdapat 1 bahan berisiko tinggi yang tidak cocok untuk kulit sensitif. Hindari penggunaan.</p>
+<!-- Side-by-Side Analysis Summary -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+<!-- Safety Score Card -->
+<div class="bg-white rounded-xl p-8 shadow-sm border border-primary/10 flex flex-col items-center text-center h-full flex-1">
+<h3 class="text-lg font-bold text-slate-900 mb-6">Safety Score</h3>
+<div class="relative flex items-center justify-center mb-6">
+<svg class="w-40 h-40">
+<circle cx="80" cy="80" fill="transparent" r="70" stroke="#f1f5f9" stroke-width="12"></circle>
+<circle class="transform -rotate-90 origin-center" cx="80" cy="80" fill="transparent" r="70" stroke="#FFB74D" stroke-dasharray="440" stroke-dashoffset="100" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="text-4xl font-extrabold text-slate-900">78</span>
+<span class="text-[10px] font-bold text-muted uppercase tracking-widest">Skor Keamanan</span>
+<p class="text-warning font-bold text-lg mb-2">Cukup Aman</p>
+<div class="flex items-start gap-2 bg-warning/10 p-3 rounded-lg w-full mt-auto">
+<span class="material-symbols-outlined text-warning text-sm">info</span>
+<p class="text-slate-600 text-xs text-left leading-tight">2 bahan perlu diperhatikan untuk kulit sensitif atau memiliki eksim.</p>
+<!-- Ringkasan Risiko Bahan -->
+<div class="bg-white rounded-xl p-8 shadow-sm border border-primary/10 flex flex-col h-full flex-1">
+
+<h3 class="text-lg font-bold text-slate-900 mb-6">Ringkasan Risiko Bahan</h3>
+<div class="flex-grow flex flex-col justify-center">
+<div class="w-full h-4 flex rounded-full overflow-hidden mb-8">
+<div class="bg-success w-[80%]"></div>
+<div class="bg-warning w-[13.3%]"></div>
+<div class="bg-danger w-[6.7%]"></div>
+<div class="grid grid-cols-3 gap-4 mb-8">
+<div class="flex flex-col border-l-4 border-success pl-4">
+<span class="text-2xl font-bold text-slate-900">12</span>
+<span class="text-xs text-muted font-medium uppercase">Bahan Aman</span>
+<div class="flex flex-col border-l-4 border-warning pl-4">
+<span class="text-2xl font-bold text-slate-900">2</span>
+<span class="text-xs text-muted font-medium uppercase">Bahan Sedang</span>
+<div class="flex flex-col border-l-4 border-danger pl-4">
+<span class="text-2xl font-bold text-slate-900">1</span>
+<span class="text-xs text-muted font-medium uppercase">Bahan Tinggi</span>
+<p class="text-slate-600 text-sm leading-relaxed"> Produk ini mengandung mayoritas bahan dengan risiko rendah, namun terdapat beberapa bahan yang perlu diperhatikan bagi pemilik kulit sensitif.
+</p>
+<section class="bg-white rounded-xl shadow-sm border border-primary/10 overflow-hidden mb-8">
+<div class="p-8">
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-lg font-bold text-slate-900">Daftar Bahan (15 Ingredients)</h3>
+<span class="material-symbols-outlined text-muted cursor-pointer hover:text-primary">filter_list</span>
+<div class="space-y-1">
+<div class="grid grid-cols-12 py-4 px-2 border-b border-slate-50 items-center hover:bg-slate-50/50 transition-colors">
+<div class="col-span-3"><span class="px-3 py-1 bg-success/10 text-success text-[10px] font-bold rounded-full uppercase">Rendah</span></div>
+<div class="col-span-5 font-semibold text-slate-900">Niacinamide</div>
+<div class="col-span-4 text-right text-muted text-sm italic">Brightening</div>
+<div class="grid grid-cols-12 py-4 px-2 border-b border-slate-50 items-center hover:bg-slate-50/50 transition-colors">
+<div class="col-span-3"><span class="px-3 py-1 bg-success/10 text-success text-[10px] font-bold rounded-full uppercase">Rendah</span></div>
+<div class="col-span-5 font-semibold text-slate-900">Aqua</div>
+<div class="col-span-4 text-right text-muted text-sm italic">Solvent</div>
+<div class="grid grid-cols-12 py-4 px-2 border-b border-slate-50 items-center hover:bg-slate-50/50 transition-colors">
+<div class="col-span-3"><span class="px-3 py-1 bg-warning/10 text-warning text-[10px] font-bold rounded-full uppercase">Sedang</span></div>
+<div class="col-span-5 font-semibold text-slate-900">Phenoxyethanol</div>
+<div class="col-span-4 text-right text-muted text-sm italic">Pengawet</div>
+<div class="grid grid-cols-12 py-4 px-2 border-b border-slate-50 items-center hover:bg-slate-50/50 transition-colors">
+<div class="col-span-3"><span class="px-3 py-1 bg-danger/10 text-danger text-[10px] font-bold rounded-full uppercase">Tinggi</span></div>
+<div class="col-span-5 font-semibold text-slate-900">Zinc PCA</div>
+<div class="col-span-4 text-right text-muted text-sm italic">Oil Control</div>
+<div class="grid grid-cols-12 py-4 px-2 border-b border-slate-50 items-center hover:bg-slate-50/50 transition-colors">
+<div class="col-span-3"><span class="px-3 py-1 bg-success/10 text-success text-[10px] font-bold rounded-full uppercase">Rendah</span></div>
+<div class="col-span-5 font-semibold text-slate-900">Pentylene Glycol</div>
+<div class="col-span-4 text-right text-muted text-sm italic">Humectant</div>
+<div class="grid grid-cols-12 py-4 px-2 border-b border-slate-50 items-center hover:bg-slate-50/50 transition-colors">
+<div class="col-span-3"><span class="px-3 py-1 bg-success/10 text-success text-[10px] font-bold rounded-full uppercase">Rendah</span></div>
+<div class="col-span-5 font-semibold text-slate-900">Xanthan Gum</div>
+<div class="col-span-4 text-right text-muted text-sm italic">Thickener</div>
+<div class="grid grid-cols-12 py-4 px-2 border-b border-slate-50 items-center hover:bg-slate-50/50 transition-colors">
+<div class="col-span-3"><span class="px-3 py-1 bg-success/10 text-success text-[10px] font-bold rounded-full uppercase">Rendah</span></div>
+<div class="col-span-5 font-semibold text-slate-900">Isoceteth-20</div>
+<div class="col-span-4 text-right text-muted text-sm italic">Surfactant</div>
+<div class="grid grid-cols-12 py-4 px-2 border-b border-slate-50 items-center hover:bg-slate-50/50 transition-colors">
+<div class="col-span-3"><span class="px-3 py-1 bg-warning/10 text-warning text-[10px] font-bold rounded-full uppercase">Sedang</span></div>
+<div class="col-span-5 font-semibold text-slate-900">Chlorphenesin</div>
+<div class="col-span-4 text-right text-muted text-sm italic">Antibacterial</div>
+<div class="mt-8 flex justify-center">
+<button class="px-6 py-2 border border-primary text-primary hover:bg-primary/5 transition-colors rounded-lg text-sm font-bold flex items-center gap-2"> Lihat Semua 15 Bahan
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</section>
+<!-- New Back to Search Button -->
+<div class="flex justify-center mb-12">
+<button class="border-2 border-primary text-primary px-10 py-3 rounded-xl font-bold hover:bg-primary/5 transition-all flex items-center gap-2 group">
+<span class="material-symbols-outlined group-hover:-translate-x-1 transition-transform">arrow_back</span> Kembali ke Pencarian
+</button>
+<!-- Updated Branded Footer -->
+</body></html>
+
+{% endblock %}
+{% block extra_js %}
+<script>
+// Ambil product_id dari URL dan panggil API
+const pid = new URLSearchParams(window.location.search).get("id");
+if (!pid) { window.location.href = "/search"; }
+else { loadResult(parseInt(pid)); }
+
+function loadResult(id) {
+  fetch("/api/analyze", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ product_id: id })
+  })
+  .then(r => r.json()).then(data => {
+    if (data.error) { alert("Error: " + data.error); return; }
+
+    // Isi nama & brand produk
+    document.querySelectorAll(".product-name").forEach(el => el.textContent = data.product.name);
+    document.querySelectorAll(".product-brand").forEach(el => el.textContent = data.product.brand);
+    document.querySelectorAll(".product-type").forEach(el => el.textContent = data.product.type);
+
+    // Safety score & label
+    const score = data.safety.score, color = data.safety.color;
+    document.querySelectorAll(".safety-score").forEach(el => {
+      el.textContent = score + "%"; el.style.color = color;
+    });
+    document.querySelectorAll(".safety-label").forEach(el => {
+      el.textContent = data.safety.label; el.style.color = color;
+    });
+
+    // Summary counts
+    document.querySelectorAll(".n-high").forEach(el => el.textContent = data.summary.n_high);
+    document.querySelectorAll(".n-medium").forEach(el => el.textContent = data.summary.n_medium);
+    document.querySelectorAll(".n-low").forEach(el => el.textContent = data.summary.n_low);
+    document.querySelectorAll(".n-total").forEach(el => el.textContent = data.summary.total + " bahan");
+
+    // Render tabel ingredients
+    const tbody = document.getElementById("ingredientBody");
+    if (tbody) {
+      tbody.innerHTML = "";
+      const riskCls = {
+        "High":    "bg-red-100 text-red-700",
+        "Medium":  "bg-yellow-100 text-yellow-700",
+        "Low":     "bg-green-100 text-green-700",
+        "Unknown": "bg-slate-100 text-slate-500"
+      };
+      const rowCls = {
+        "High": "bg-red-50/40", "Medium": "bg-yellow-50/40",
+        "Low": "", "Unknown": ""
+      };
+      data.ingredients.forEach((b, i) => {
+        const badge = (b.eu_restricted
+          ? '<span class="ml-1 px-1.5 rounded text-[10px] bg-amber-100 text-amber-700 font-bold">EU</span>'
+          : "") + (b.allergen_flag
+          ? '<span class="ml-1 px-1.5 rounded text-[10px] bg-red-100 text-red-700 font-bold">Alergen</span>'
+          : "");
+        tbody.insertAdjacentHTML("beforeend", `
+          <tr class="${rowCls[b.risk]||""} border-b border-primary/5 hover:bg-primary/5 transition-colors">
+            <td class="px-4 py-3 text-xs text-muted font-mono">${i+1}</td>
+            <td class="px-4 py-3">
+              <span class="font-semibold text-sm text-slate-800">${b.inci_name}</span>${badge}
+              <div class="text-xs text-muted mt-0.5">${b.function||""}</div>
+            </td>
+            <td class="px-4 py-3 text-xs text-muted">${b.category||"-"}</td>
+            <td class="px-4 py-3">
+              <span class="px-2 py-0.5 rounded-full text-xs font-bold ${riskCls[b.risk]||""}">${b.risk}</span>
+              <div class="text-[10px] text-muted mt-0.5">${b.confidence?(b.confidence*100).toFixed(0)+"%":""}</div>
+            </td>
+            <td class="px-4 py-3 text-xs text-muted">${b.suitable_skin_type||"-"}</td>
+          </tr>`);
+      });
+    }
+
+    // Tampilkan konten, sembunyikan loading
+    document.querySelectorAll(".loading-state, [data-loading]").forEach(el => el.style.display = "none");
+    document.querySelectorAll(".result-content, [data-result]").forEach(el => el.style.display = "block");
+
+    // Tambahkan tabel bahan di bawah konten jika belum ada
+    if (!document.getElementById("ingredientBody")) {
+      const container = document.querySelector(".space-y-8") || document.body;
+      container.insertAdjacentHTML("beforeend", `
+        <div class="bg-white rounded-xl shadow-sm border border-primary/10 overflow-hidden">
+          <div class="p-6 border-b border-primary/10">
+            <h3 class="text-lg font-bold text-slate-900">Daftar Bahan (Ingredients)</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="bg-slate-50">
+                <tr>
+                  <th class="text-left px-4 py-3 text-xs font-bold text-muted uppercase">#</th>
+                  <th class="text-left px-4 py-3 text-xs font-bold text-muted uppercase">Nama Bahan</th>
+                  <th class="text-left px-4 py-3 text-xs font-bold text-muted uppercase">Fungsi</th>
+                  <th class="text-left px-4 py-3 text-xs font-bold text-muted uppercase">Risiko</th>
+                  <th class="text-left px-4 py-3 text-xs font-bold text-muted uppercase">Tipe Kulit</th>
+                </tr>
+              </thead>
+              <tbody id="ingredientBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>`);
+      loadResult(id); // reload to fill tbody
+    }
+  }).catch(err => console.error("Error:", err));
+}
+</script>
+{% endblock %}
+

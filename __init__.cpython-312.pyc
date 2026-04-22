@@ -1,0 +1,14 @@
+def calculate_safety_score(ingredient_results):
+    an=[r for r in ingredient_results
+        if r.get('status')=='found' and r.get('risk') not in ('Unknown',None)]
+    if not an: return 0.0
+    nl=sum(1 for r in an if r.get('risk')=='Low')
+    nm=sum(1 for r in an if r.get('risk')=='Medium')
+    return round((nl*1.0+nm*0.5)/len(an)*100,2)
+
+def get_score_label(score):
+    if score>=90:   return {'label':'Sangat Aman',    'color':'#16a34a','emoji':'✓'}
+    elif score>=75: return {'label':'Relatif Aman',   'color':'#22c55e','emoji':'✓'}
+    elif score>=60: return {'label':'Cukup Aman',     'color':'#f59e0b','emoji':'⚠'}
+    elif score>=40: return {'label':'Perlu Perhatian','color':'#f97316','emoji':'⚠'}
+    else:           return {'label':'Berisiko',       'color':'#ef4444','emoji':'✗'}

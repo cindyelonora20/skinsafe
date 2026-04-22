@@ -1,0 +1,230 @@
+ {% extends "base.html" %} {% block title %}Cek Produk - SkinSafe AI{% endblock %} {% block nav_cek %}text-primary border-b-2 border-primary{% endblock %} {% block content %}
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+<!-- Hero Search Section -->
+<div class="flex flex-col items-center text-center mb-16">
+<div class="inline-flex items-center px-4 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest mb-6"> AI-Powered Safety System
+</div>
+<h2 class="text-4xl md:text-5xl font-black text-slate-900 dark:text-slate-100 mb-8"> Cari Produk Skincaremu
+</h2>
+<div class="w-full max-w-2xl relative mb-10">
+<div class="flex items-center bg-white dark:bg-slate-800 rounded-2xl shadow-xl shadow-primary/5 p-2 border border-primary/10">
+<span class="material-symbols-outlined text-slate-400 px-4">search</span>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-lg placeholder:text-slate-400" placeholder="Cari merk atau nama produk..." type="text"/>
+<button class="bg-primary text-white px-8 py-3 rounded-xl font-bold hover:bg-primary/90 transition-all"> Cari Produk
+</button>
+</div>
+</div>
+<div class="flex flex-col items-center gap-4">
+<span class="text-sm font-bold text-slate-500">Pilih Tipe Kulitmu:</span>
+<div class="flex flex-wrap justify-center gap-3">
+<button class="px-6 py-2 rounded-full bg-white border border-primary/20 text-slate-700 font-medium hover:bg-primary hover:text-white transition-all">Normal</button>
+<button class="px-6 py-2 rounded-full bg-white border border-primary/20 text-slate-700 font-medium hover:bg-primary hover:text-white transition-all">Kering</button>
+<button class="px-6 py-2 rounded-full bg-white border border-primary/20 text-slate-700 font-medium hover:bg-primary hover:text-white transition-all">Berminyak</button>
+<button class="px-6 py-2 rounded-full bg-white border border-primary/20 text-slate-700 font-medium hover:bg-primary hover:text-white transition-all">Sensitif</button>
+</div>
+</div>
+</div>
+<!-- Category Filters -->
+<div class="flex justify-center mb-12">
+<div class="flex items-center gap-2 overflow-x-auto pb-4 no-scrollbar">
+<button class="whitespace-nowrap px-5 py-2 rounded-full bg-primary text-white font-semibold text-sm">Semua</button>
+<button class="whitespace-nowrap px-5 py-2 rounded-full bg-white border border-primary/10 text-slate-600 font-semibold text-sm hover:border-primary transition-all">Serum</button>
+<button class="whitespace-nowrap px-5 py-2 rounded-full bg-white border border-primary/10 text-slate-600 font-semibold text-sm hover:border-primary transition-all">Moisturizer</button>
+<button class="whitespace-nowrap px-5 py-2 rounded-full bg-white border border-primary/10 text-slate-600 font-semibold text-sm hover:border-primary transition-all">Sunscreen</button>
+<button class="whitespace-nowrap px-5 py-2 rounded-full bg-white border border-primary/10 text-slate-600 font-semibold text-sm hover:border-primary transition-all">Cleanser</button>
+<button class="whitespace-nowrap px-5 py-2 rounded-full bg-white border border-primary/10 text-slate-600 font-semibold text-sm hover:border-primary transition-all">Toner</button>
+<button class="whitespace-nowrap px-5 py-2 rounded-full bg-white border border-primary/10 text-slate-600 font-semibold text-sm hover:border-primary transition-all">Eye Cream</button>
+</div>
+</div>
+<!-- Product Grid Section -->
+<section>
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-2xl font-bold text-slate-900 dark:text-slate-100">Produk Populer</h3>
+<a class="text-primary font-bold flex items-center gap-1 hover:underline" href="#"> Lihat Semua <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all border border-primary/5">
+<div class="h-64 overflow-hidden bg-slate-100 flex items-center justify-center p-6">
+<img class="h-full object-contain" data-alt="The Ordinary Niacinamide serum bottle on white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTBi4B648z09y--JiCo1fxJRk06WfiJcV3nj3aJQ4TauV9DdWY52I-2aF5swbMEUiHkq_C5xb_w3WUBZ86GepPuay0b-UCIJSOLn_sFrtTVlJoEuqSQfESvtbadQdb48fLWVWfLUZkVdhlj41NHVd3VdKrFGLp6Guo3jHoNomdMuL4VRyWB3THeTDOPkw7GueZ8fB72IqKQq29lS_35MgLhINRB7Bmjwg8zmzwXLOXH5kDsMDBxo9Ey3tH4ldKYB5H4T94IpSD1FF5"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Serum</span>
+<span class="flex items-center gap-1 px-3 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-full">
+<span class="material-symbols-outlined text-xs fill-1">check_circle</span> Aman
+</span>
+</div>
+<h4 class="font-bold text-lg text-slate-900 dark:text-slate-100 leading-tight mb-1">The Ordinary</h4>
+<p class="text-slate-500 text-sm">Niacinamide 10% + Zinc 1%</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all border border-primary/5">
+<div class="h-64 overflow-hidden bg-slate-100 flex items-center justify-center p-6">
+<img class="h-full object-contain" data-alt="SKIN1004 Madagascar Centella Ampoule gold bottle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdQr7Jt2FIHwjUzTgl0JMx1NY8_2BMuzNoLljOpEZuHmYO_aNpn3zaYz800ZN69egGYTlfNNpTIglGhzadZ9dcN8mYn3owTbkuLYmpCKO1FbmhVIaxOZ93EILzR1E882oIxzT3L3UwDerKDFFokWklh1ShYeXxoEoWWOXgp68ypzfSdzn9EshrhIyOr9J90FS6PFuEr0fV00AcrdkznI0hQiQZKv63kWKvUkAFXhWMDL77uQr3S83Xzc5cOOymfFVDwDcMgtoGSF-b"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Ampoule</span>
+
+<span class="flex items-center gap-1 px-3 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-full">
+<span class="material-symbols-outlined text-xs fill-1">check_circle</span> Aman
+</span>
+</div>
+<h4 class="font-bold text-lg text-slate-900 dark:text-slate-100 leading-tight mb-1">SKIN1004</h4>
+<p class="text-slate-500 text-sm">Madagascar Centella Ampoule</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all border border-primary/5">
+<div class="h-64 overflow-hidden bg-slate-100 flex items-center justify-center p-6">
+<img class="h-full object-contain" data-alt="Green toner bottle for Some By Mi AHA BHA PHA" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFg7ntxJvoPR2Qgr3qPtSQzwTyQcheV0OuLEMxvB543d9p7y6-cxPJKT552ejx-XDug6uh0HPkz0V42o2RL8k1j_FLgcU63gJ1VYxGigANTeBU2lyOFNL1H4hWdirg6wU1l32J8vUL0_zqDd6z3MzZXn7u5Lun9wbUYfgWtf_P3K2q6qCZvUJKxgQGwvEfjhioQKE9MrBsjOY0PhGa2oh43SdCS8edl5-1y09jaSJJeyFxxSzA65nQObzUvxu4We-7eIOh1N2P7Qcx"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Toner</span>
+<span class="flex items-center gap-1 px-3 py-1 bg-yellow-100 text-yellow-700 text-xs font-bold rounded-full">
+<span class="material-symbols-outlined text-xs fill-1">warning</span> Cukup Aman
+</span>
+</div>
+<h4 class="font-bold text-lg text-slate-900 dark:text-slate-100 leading-tight mb-1">Some By Mi</h4>
+<p class="text-slate-500 text-sm">AHA BHA PHA 30 Days Miracle Toner</p>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all border border-primary/5">
+<div class="h-64 overflow-hidden bg-slate-100 flex items-center justify-center p-6">
+<img class="h-full object-contain" data-alt="Cetaphil moisturizing cream tub with blue cap" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCK60Ivuc429Jvgw6a7nmRJIsqzIdSe3D2sgZk0LI6ZCFIGPjS83YhZWGHVUeOwgcgcwgZpH6fLKYscLG3iuqkyas9t_hYi9jDCmyCs0hpxtUehQlj5OgeNl4WcDUWATv-TCSMPc4v1D-C-1ooMzwnimxktHHL68un5yzDYlWWwBdTTUSMeYCpEgANggAQDEvXWEaElRrpTo2VeH-QHArWOawbKGN4NOUf21DbHUcRuqKtZ5wlZgwfmaLQQg28Zk8lySCAUo09_0TY2"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Moisturizer</span>
+<span class="flex items-center gap-1 px-3 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-full">
+<span class="material-symbols-outlined text-xs fill-1">check_circle</span> Aman
+</span>
+</div>
+<h4 class="font-bold text-lg text-slate-900 dark:text-slate-100 leading-tight mb-1">Cetaphil</h4>
+<p class="text-slate-500 text-sm">Moisturizing Cream</p>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all border border-primary/5">
+<div class="h-64 overflow-hidden bg-slate-100 flex items-center justify-center p-6">
+<img class="h-full object-contain" data-alt="Cosrx Advanced Snail Mucin bottle with pump" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvknyBKcpCj8PEzSmHphwDr2IuL0KakfBmoB2Neq9d0wOHZSGb7FQ7Oh-sxaHrs4xKjlY_TwEN5VDSQBEfcpjiWENdqw5YJ-rSMheAW_PKAJ2dl_6aejfnfKNjqW\_\_5fxpnMdqCs17TsX_LWI6IRGjFzEB9MlD4CCrhB9hf1VqiNpS3VqFoXLHOu4HEA2lwa0o3eejnqmRwEaSGluT0Dqs0bIQlfXzW14yoHCjS-FY1ZP9-c0e8u1vL98g9zfBy675OZOQUWEs_Rnr"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Essence</span>
+<span class="flex items-center gap-1 px-3 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-full">
+<span class="material-symbols-outlined text-xs fill-1">check_circle</span> Aman
+</span>
+</div>
+<h4 class="font-bold text-lg text-slate-900 dark:text-slate-100 leading-tight mb-1">Cosrx</h4>
+<p class="text-slate-500 text-sm">Advanced Snail 96 Mucin Power Essence</p>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all border border-primary/5">
+<div class="h-64 overflow-hidden bg-slate-100 flex items-center justify-center p-6">
+<img class="h-full object-contain" data-alt="Avoskin dark brown serum bottle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPkTmjsaQsA3CiZbMHli0c-NrLNW8Jev2kPax3nWaymlmF\_-8X73hstcv4DCmAd-3VMp_cTX4G7ehJuCnHSgmIDWOMvstXVQJFOYYNSuEMjg1AILnQ0ZZYtCQ3gavtdOTpX9pYGvJ2NjrrJOF4cjG2zGe7i1CLMfWpey2Y-mc9V0QaDv72kxYpcfxcSz80VfsYH9vvLki6TeSth1SUGU_IQr9dNHHVtvS4T3glNkQtSaJ6XXvNG4-g4VWP1OKitl2EX_UVdqeB30tm"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Serum</span>
+<span class="flex items-center gap-1 px-3 py-1 bg-yellow-100 text-yellow-700 text-xs font-bold rounded-full">
+<span class="material-symbols-outlined text-xs fill-1">warning</span> Cukup Aman
+</span>
+</div>
+<h4 class="font-bold text-lg text-slate-900 dark:text-slate-100 leading-tight mb-1">Avoskin</h4>
+<p class="text-slate-500 text-sm">Miraculous Refining Serum AHA BHA PHA</p>
+
+</div>
+</div>
+</div>
+</section>
+</main>
+
+{% endblock %}
+{% block extra_js %}
+<script>
+// Koneksi ke API Flask — menampilkan produk real dari database
+window.addEventListener("DOMContentLoaded", () => loadProducts("a"));
+
+let currentType = "", searchTimeout;
+
+// Hubungkan input search ke API
+const searchInput = document.querySelector("input[type=text]");
+if (searchInput) {
+  searchInput.addEventListener("input", function() {
+    clearTimeout(searchTimeout);
+    const q = this.value.trim();
+    searchTimeout = setTimeout(() => loadProducts(q.length >= 2 ? q : "a"), 400);
+  });
+}
+
+// Hubungkan filter category ke API
+document.querySelectorAll(".no-scrollbar button").forEach(btn => {
+  btn.addEventListener("click", function() {
+    document.querySelectorAll(".no-scrollbar button").forEach(b => {
+      b.className = b.className.replace("bg-primary text-white","bg-white border border-primary/10 text-slate-600 font-semibold");
+    });
+    this.className = this.className.replace("bg-white border border-primary/10 text-slate-600 font-semibold","bg-primary text-white");
+    currentType = this.textContent.trim() === "Semua" ? "" : this.textContent.trim();
+    loadProducts(searchInput ? searchInput.value.trim() || "a" : "a");
+  });
+});
+
+// Hubungkan tombol skin type ke filter
+document.querySelectorAll(".flex.flex-wrap.justify-center.gap-3 button").forEach(btn => {
+  btn.addEventListener("click", function() {
+    this.closest(".flex").querySelectorAll("button").forEach(b => {
+      b.className = b.className.replace("bg-primary text-white","bg-white text-slate-700");
+    });
+    this.classList.add("bg-primary","text-white");
+    this.classList.remove("bg-white","text-slate-700");
+    loadProducts(searchInput ? searchInput.value.trim() || "a" : "a");
+  });
+});
+
+function loadProducts(q) {
+  fetch(`/api/search?q=${encodeURIComponent(q)}`)    
+  .then(r => r.json()).then(data => {
+    let res = data.results;
+    if (currentType) res = res.filter(p => p.type === currentType);
+
+    // Cari grid produk di halaman
+    const grid = document.querySelector(".grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3.gap-8");
+    if (!grid) return;
+
+    grid.innerHTML = "";
+
+    if (res.length === 0) {
+      grid.innerHTML = '<div class="col-span-3 text-center py-12 text-slate-400">Produk tidak ditemukan</div>';
+      return;
+    }
+
+    res.forEach(p => {
+      const div = document.createElement("div");
+      div.innerHTML = `
+        <div class="bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all border border-primary/5 cursor-pointer"
+             onclick="window.location.href='/result?id=${p.id}'">
+          <div class="h-64 overflow-hidden bg-[#FFF5F3] flex items-center justify-center p-6">
+            <span class="material-symbols-outlined fill-1 text-primary/30" style="font-size:5rem">face_retouching_natural</span>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-2">
+              <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">${p.type || "Skincare"}</span>
+              <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-primary/10 text-primary">${p.brand}</span>
+            </div>
+            <h4 class="font-bold text-lg text-slate-900 leading-tight mb-1">${p.name}</h4>
+            <button class="w-full mt-3 py-2 rounded-xl bg-primary text-white text-sm font-bold hover:bg-primary/90 transition-all">Lihat Analisis</button>
+          </div>
+        </div>`;
+      grid.appendChild(div);
+    });
+  }).catch(err => console.error(err));
+}
+</script>
+{% endblock %}

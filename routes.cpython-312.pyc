@@ -1,0 +1,88 @@
+from flask import Blueprint, request, jsonify, current_app, render_template
+import pandas as pd
+
+bp = Blueprint('main', __name__)
+
+# ─── Halaman HTML ───
+@bp.route('/')
+def home():        return render_template('index.html')
+@bp.route('/search')
+def search_page(): return render_template('search.html')
+@bp.route('/result')
+def result_page(): return render_template('result.html')
+@bp.route('/about')
+def about_page():  return render_template('about.html')
+@bp.route('/manual')
+def manual_page(): return render_template('manual.html')
+@bp.route('/contact')                        # ← FIX: route contact ditambahkan
+def contact_page():return render_template('contact.html')
+
+# ─── API ───
+@bp.route('/api/search')
+def api_search():
+    q=request.args.get('q','').strip().lower()
+    if len(q)<2: return jsonify({'results':[],'total':0})
+    mask=current_app.prod_db['name'].str.lower().str.contains(q,na=False)
+    m=current_app.prod_db[mask].head(20)
+    res=[{'id':int(i),'name':str(r.get('name','')),
+          'brand':str(r.get('brand','')),'type':str(r.get('type',''))}
+         for i,r in m.iterrows()]
+    return jsonify({'results':res,'total':len(res)})
+
+def _predict(bl):
+    cm={'High':'#ef4444','Medium':'#f59e0b','Low':'#16a34a','Unknown':'#94a3b8'}
+    res=[]
+    for b in bl:
+        if b['status']=='not_found':
+            res.append({**b,'risk':'Unknown','confidence':0.0,'color':'#94a3b8'})
+            continue
+        fl=[f.strip() for f in b['function'].split(',') if f.strip()] or ['Unknown']
+        try: X=current_app.mlb.transform([fl])
+        except:
+            kn=[f for f in fl if f in current_app.mlb.classes_]
+            X=current_app.mlb.transform([kn]) if kn else current_app.mlb.transform([['Unknown']])
+        risk=current_app.rf_model.predict(X)[0]
+        conf=float(current_app.rf_model.predict_proba(X)[0].max())
+        res.append({**b,'risk':risk,'confidence':round(conf,3),'color':cm.get(risk,'#94a3b8')})
+    return res
+
+def _resp(res,info):
+    from app.safety_score import calculate_safety_score,get_score_label
+    sc=calculate_safety_score(res); si=get_score_label(sc)
+    return jsonify({'product':info,
+        'safety':{'score':sc,'label':si['label'],'color':si['color']},
+        'summary':{'total':len(res),
+            'n_high'   :sum(1 for r in res if r.get('risk')=='High'),
+            'n_medium' :sum(1 for r in res if r.get('risk')=='Medium'),
+            'n_low'    :sum(1 for r in res if r.get('risk')=='Low'),
+            'n_unknown':sum(1 for r in res if r.get('risk')=='Unknown')},
+        'ingredients':res})
+
+@bp.route('/api/analyze',methods=['POST'])
+def analyze():
+    d=request.json
+    if not d or 'product_id' not in d:
+        return jsonify({'error':'product_id diperlukan'}),400
+    pid=int(d['product_id'])
+    if pid>=len(current_app.prod_db):
+        return jsonify({'error':'Produk tidak ditemukan'}),404
+    prd=current_app.prod_db.iloc[pid]
+    from app.nlp_processor import process_product_ingredients
+    bl=process_product_ingredients(str(prd.get('ingredients','')),current_app.ing_db)
+    return _resp(_predict(bl),{'id':pid,'name':str(prd.get('name','')),
+        'brand':str(prd.get('brand','')),'type':str(prd.get('type',''))})
+
+@bp.route('/api/analyze-manual',methods=['POST'])
+def analyze_manual():
+    d=request.json
+    if not d or 'ingredients_text' not in d:
+        return jsonify({'error':'ingredients_text diperlukan'}),400
+    from app.nlp_processor import process_product_ingredients
+    bl=process_product_ingredients(d['ingredients_text'],current_app.ing_db)
+    return _resp(_predict(bl),{'name':'Input Manual','brand':'-','type':'-'})
+
+@bp.route('/health')
+def health():
+    return jsonify({'status':'ok',
+        'products':len(current_app.prod_db),
+        'ingredients':len(current_app.ing_db)})
